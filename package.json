@@ -1,0 +1,52 @@
+{
+  "name": "airclip-electron",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "main": "dist-electron/main.cjs",
+  "devDependencies": {
+    "concurrently": "^9.2.1",
+    "electron": "^38.4.0",
+    "electron-builder": "^26.0.12",
+    "wait-on": "^9.0.1"
+  },
+  "build": {
+    "appId": "com.yourcompany.airclip",
+    "productName": "AirClip",
+    "files": [
+      "dist-electron/**/*",
+      "!../AirClip/dist/**",
+      {
+        "from": "../AirClip/dist",
+        "to": "./dist",         
+        "filter": ["**/*"]
+      }
+    ],
+    "directories": {
+      "buildResources": "assets",
+      "output": "release"
+    },
+    "win": {
+      "target": "nsis",
+      "icon": "assets/icon.ico"
+    },
+    "mac": {
+      "target": "dmg",
+      "icon": "assets/icon.icns"
+    },
+    "linux": {
+      "target": "AppImage",
+      "icon": "assets/icon.png"
+    }
+  },
+  "scripts": {
+    "dev:react": "cd ../AirClip && npm run dev",
+  "build:react": "cd ../AirClip && npm run build",
+    "compile:electron": "tsc --project tsconfig.electron.json && node -e \"require('fs').renameSync('dist-electron/main.js', 'dist-electron/main.cjs')\" && node -e \"require('fs').renameSync('dist-electron/preload.js', 'dist-electron/preload.cjs')\"",
+    "dev:electron": "npm run compile:electron && wait-on tcp:localhost:5173 && npx cross-env ELECTRON_START_URL=http://localhost:5173 electron .",
+    "build:electron": "npm run build:react && npm run compile:electron && electron-builder",
+    "dev": "concurrently \"npm:dev:react\" \"npm:dev:electron\"",
+    "lint": "eslint .", 
+    "preview": "vite preview" 
+  }
+}

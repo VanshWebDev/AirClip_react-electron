@@ -1,0 +1,16 @@
+// tsconfig.electron.json
+{
+  "compilerOptions": {
+    "target": "ES2020",
+    "module": "CommonJS", // Electron uses CommonJS for main/preload
+    "outDir": "./dist-electron",
+    "rootDir": "./electron",
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "resolveJsonModule": true
+  },
+  "include": ["electron/**/*.ts"], // Only include files in the electron folder
+  "exclude": ["node_modules", "src"]
+}
